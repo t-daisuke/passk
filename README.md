@@ -280,6 +280,8 @@ benchmark:
 
 課題のイメージは `linux/amd64`。手元では colima に CPU 8・メモリ 16GB を割り当てた。`--sample` は、いつ実行しても同じ課題を選ぶ。
 
+課題のイメージは `linux/amd64` だけで、最初の実行のときに自動で取得する。Apple Silicon の Mac ではエミュレーションで動くので、遅く、課題によっては採点が通らない（流す前に `passk check` で確かめる）。
+
 ## Files
 
 | 場所 | 中身 |
