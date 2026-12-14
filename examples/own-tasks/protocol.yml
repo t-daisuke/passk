@@ -1,0 +1,17 @@
+# 自分で用意した課題を流す例。
+#
+#   sh build.sh                      課題を動かすイメージを作る（初回だけ）
+#   passk tasks tasks --check        課題が形式どおりかを、ファイルを見て確かめる
+#   passk check protocol.yml         始められるかを確かめる（正解を当てれば合格し、何も当てなければ不合格になること）
+#   passk run protocol.yml
+benchmark:
+  name: harbor-tasks                 # 自分で用意した課題。形式は Harbor の課題ディレクトリ
+  path: tasks                        # この下に、課題のディレクトリが並ぶ（この protocol.yml からの相対パス）
+tasks:
+  - fix-slug                         # 課題の ID は、ディレクトリの名前
+trials: 3
+agent: claude-code
+models:
+  haiku: claude-haiku-5-5
+settings:
+  parallel: 3

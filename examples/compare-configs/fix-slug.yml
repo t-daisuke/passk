@@ -1,0 +1,24 @@
+# 構成の違いを、自分で用意した小さな課題（../own-tasks の fix-slug）で比べる例。
+# SWE-bench Pro の課題を取得しなくても、構成を比べる表を出せる。
+#
+#   sh ../own-tasks/build.sh         課題を動かすイメージを作る（初回だけ）
+#   sh fetch.sh                      比べる構成を configs/ に組み立てる（初回だけ）
+#   passk check fix-slug.yml         始められるかを確かめる。モデルは呼ばない
+#   passk run fix-slug.yml --baseline stock
+#
+# 課題が易しいので、どの構成でも合格しやすい。見られるのは、表の形、skill use、時間。
+benchmark:
+  name: harbor-tasks
+  path: ../own-tasks/tasks
+tasks:
+  - fix-slug
+trials: 3
+agent: claude-code
+configs:
+  stock:                           # 何も持ち込まない素の Claude Code
+  superpowers: configs/superpowers # スキル 15 個と、使い方を毎回読ませる CLAUDE.md
+  mattpocock: configs/mattpocock   # 短いスキル 5 個
+models:
+  haiku: claude-haiku-5-5
+settings:
+  parallel: 3
