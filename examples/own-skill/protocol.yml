@@ -1,0 +1,22 @@
+# 自分で書いたスキルを持ち込んで、素の Claude Code と比べる例。
+#
+#   sh ../own-tasks/build.sh         課題を動かすイメージを作る（初回だけ）
+#   passk check protocol.yml         始められるかを確かめる。モデルは呼ばない
+#   passk run protocol.yml --baseline stock
+#
+# config/ は、~/.claude に当たるディレクトリ。passk が持ち込むのは、
+# config/CLAUDE.md と、config/skills/<名前>/SKILL.md を持つディレクトリだけ。
+benchmark:
+  name: harbor-tasks
+  path: ../own-tasks/tasks
+tasks:
+  - fix-slug
+trials: 3
+agent: claude-code
+configs:
+  stock:                           # 何も持ち込まない素の Claude Code
+  mine: config                     # 自分のスキル（config/skills/slug-rules）
+models:
+  haiku: claude-haiku-5-5
+settings:
+  parallel: 3

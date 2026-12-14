@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "passk-example/fix-slug"
+version = "1.0.0"
+description = ""
+authors = []
+keywords = []
+
+[metadata]
+difficulty = "easy"
+category = "debugging"
+tags = []
+
+[verifier]
+network_mode = "public"
+timeout_sec = 300.0
+collect = []
+
+[verifier.env]
+
+[agent]
+network_mode = "no-network"
+timeout_sec = 900.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+docker_image = "passk-example/fix-slug:1"
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]
